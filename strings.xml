@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Easy Hinglish Floating Translator</string>
+    <string name="accessibility_service_description">Allows 1-tap instant screen translation into easy Roman Hindi without repeated screen recording prompts.</string>
+</resources>

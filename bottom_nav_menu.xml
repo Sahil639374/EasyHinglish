@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_translate"
+        android:icon="@drawable/ic_nav_translate"
+        android:title="Translate" />
+    <item
+        android:id="@+id/nav_ocr"
+        android:icon="@drawable/ic_nav_ocr"
+        android:title="Screen OCR" />
+    <item
+        android:id="@+id/nav_dictionary"
+        android:icon="@drawable/ic_nav_dict"
+        android:title="Dictionary" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_nav_settings"
+        android:title="Settings" />
+</menu>
