@@ -12,10 +12,8 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Unzip Android Project
-        run: unzip -o Easy-Hinglish-Floating-Translator-Android.zip -x ".github/*"
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -23,33 +21,31 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Accept Android SDK Licenses
+      - name: Extract Android project cleanly
         run: |
-          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          rm -rf android-src
+          unzip -oq Easy-Hinglish-Floating-Translator-Android.zip -d android-src
 
-      - name: Set up Gradle 8.9
+      - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '9.3.1'
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: gradle -p android-src :app:assembleDebug --stacktrace --no-daemon
 
-      - name: Upload Backup Artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: android-src/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk ./app-debug.apk
+          cp android-src/app/build/outputs/apk/debug/app-debug.apk ./app-debug.apk
           gh release create "apk-build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" ./app-debug.apk \
-            --title "Easy Hinglish APK #${GITHUB_RUN_NUMBER}" \
-            --notes "Debug APK built automatically" \
-            --target "${GITHUB_SHA}" \
+            --title "Easy Hinglish APK v7.1 (#${GITHUB_RUN_NUMBER})" \
+            --notes "Debug APK with Simple Hindi rules + Male/Female speed sliders" \
             --latest
